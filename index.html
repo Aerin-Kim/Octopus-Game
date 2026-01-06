@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octopus Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div class="title">Octopus Game</div>
+    <div class="panel">
+      <span id="scoreLabel">Score: <strong id="scoreValue">0</strong></span>
+      <span id="scoreDeltaContainer"></span>
+      <span class="hint">Move with arrow keys. Eat smaller food, dodge enemies!</span>
+      <div id="legend">
+        <div class="legend-header">
+          <div class="legend-title">Points</div>
+          <button id="legendToggle" aria-label="Toggle legend">Toggle</button>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Shrimp" width="64" height="44"></canvas>
+            <div class="legend-text">Shrimp / +50</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Small Fish" width="64" height="44"></canvas>
+            <div class="legend-text">Small Fish / +100</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Clam" width="64" height="44"></canvas>
+            <div class="legend-text">Clam / +150</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Crab" width="64" height="44"></canvas>
+            <div class="legend-text">Crab / +200</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Seal" width="64" height="44"></canvas>
+            <div class="legend-text">Seal / -50</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Sea Leopard" width="64" height="44"></canvas>
+            <div class="legend-text">Sea Leopard / -100</div>
+          </div>
+          <div class="legend-item">
+            <canvas class="legend-canvas" data-type="Shark" width="64" height="44"></canvas>
+            <div class="legend-text">Shark / Game Over</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="startModal">
+    <div class="overlay-box">
+      <div class="overlay-title">Welcome!</div>
+      <div class="overlay-desc">Enter your octopus name (A-Z, 0-9, max 10 chars)</div>
+      <input id="nameInput" type="text" maxlength="10" placeholder="Octo" />
+      <button id="startBtn">Game Start</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div class="overlay-box">
+      <div id="overlayTitle"></div>
+      <div id="overlayMessage"></div>
+      <button id="restartBtn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
